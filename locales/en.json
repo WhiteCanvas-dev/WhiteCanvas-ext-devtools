@@ -1,0 +1,4 @@
+{
+  "devtools.manifest.description": "Developer tools for extension and skin authors. Opens a DB browser, hook log, console, Dev Installer, and more in a separate window.",
+  "devtools.tooltip": "DevTools"
+}
