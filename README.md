@@ -18,13 +18,14 @@ Developer tools for people who make extensions and skins. Opens a separate windo
 - **Language and color theme**: switch between Japanese and English and change the color theme from the top right of the window (saved the same way as in Settings)
 - **Media**: lists the media in the library with their thumbnail state
 - **System**: shows the app version, OS, library path, and thumbnail cache usage
-- **Dev Installer**: installs an extension or skin directly from its source folder, then reloads it
+- **Dev Installer**: installs an extension or skin directly from its source folder, then reloads it. Like packing a `.wce`, `target`, `node_modules`, `.git`, and names in `.wceignore` are not copied. The result shows what was reloaded (JS, page tabs and panels, skin tabs, native), warnings (permissions WhiteCanvas does not know, hooks not declared, code not allowed in skins, a missing native executable), and errors while starting (exceptions in `app-started`, `console.error()`). Folders you install are remembered under Recent folders, so one button reinstalls them
+- **Hot reload**: when on, watches the recent folders and reinstalls once your saves settle. For native extensions it runs when the executable in `bin/` changes (leave the `native/` source out with `.wceignore`)
 
 ## How to use
 
 1. Click the DevTools button on the right side of the tab bar, next to the window buttons. The DevTools window opens.
 2. Choose a tab at the top of the window.
-3. To try your extension, open **Dev Installer**, choose its source folder (the one with `manifest.json`), and press Install. The path stays filled in, so after editing the source you can press Install again to reinstall it.
+3. To try your extension, open **Dev Installer**, choose its source folder (the one with `manifest.json`), and press Install. The folder stays under Recent folders, so next time press Reinstall, or turn on Hot reload and just save.
 
 ## Good to know
 
@@ -41,6 +42,7 @@ Developer tools for people who make extensions and skins. Opens a separate windo
 - Disabling this extension turns off the DevTools features (logs, DB Browser, Dev Installer, and so on).
 - Dev Installer does not show the confirmation dialog with permissions that other ways of installing show. Use it only for source folders you trust, such as your own.
 - Editing the source folder does not change the installed copy. Reinstall it with Dev Installer to see your changes.
+- Hot reload works only while the DevTools window is open (this window does the reinstalling).
 - This extension is not bundled with release builds of WhiteCanvas. Install it from Browse in the Extension panel. Development builds install it automatically.
 
 ## Source
