@@ -6,7 +6,8 @@ Developer tools for people who make extensions and skins. Opens a separate windo
 
 ## What it does
 
-- **DB Browser**: lists the tables of the library database and runs `SELECT` / `PRAGMA` queries (read-only)
+- **DB Browser**: lists the tables of the library database and runs SQL. Read-only by default. Results are split into pages of 50 rows on the database side, so even tables with hundreds of thousands of rows stay responsive. Shows the query plan (`EXPLAIN QUERY PLAN`) as a tree. Comes with presets for common checks (failed thumbnails, missing files, metadata per extension, and more), and you can save your own SQL
+- **Writes and snapshots**: with "Allow writes" on, you can also run SQL that changes the database (each run is one transaction). Before the first write, it asks whether to take a snapshot of the database. Up to 3 snapshots are kept, and you can go back to one on the next start
 - **Hook Log**: shows hooks as they fire, with their payloads and, for each extension that handled them, the time taken and the result (including exceptions and timeouts). Open a hook to see the API calls, `console.log()` output, and nested hooks that happened inside it as a tree. Filter by text (payloads included), extension, kind, or problems only
 - **API Log**: shows the `app.*` calls extensions make (including calls from native extensions), with arguments, results, time, and errors
 - **Console**: shows `console.log()` output from extensions. Filter by extension, level, or text
@@ -28,7 +29,10 @@ Developer tools for people who make extensions and skins. Opens a separate windo
 - Each kind of log has a size limit; when it is reached, the oldest entries go first. You can change the limits and the extensions whose API calls are not logged under Log Settings in the log tabs (saved per profile).
 - Secret values (values from `app.keychain` and headers passed to `app.net.fetch`) are never written to the logs.
 
-- The DB Browser cannot change the database. Only `SELECT` and `PRAGMA` run.
+- The DB Browser normally runs SQL on a read-only connection, so statements that write are refused. "Allow writes" turns off when you close this window or restart the app.
+- After writing, the app window does not update by itself. Press "Reload the app window".
+- Snapshots copy only the database file (`db.wclibrary`); thumbnails and settings are not included. By default they are kept in `snapshots` inside the profile.
+- Disabling this extension turns off the DevTools features (logs, DB Browser, Dev Installer, and so on).
 - Dev Installer does not show the confirmation dialog with permissions that other ways of installing show. Use it only for source folders you trust, such as your own.
 - Editing the source folder does not change the installed copy. Reinstall it with Dev Installer to see your changes.
 - This extension is not bundled with release builds of WhiteCanvas. Install it from Browse in the Extension panel. Development builds install it automatically.
