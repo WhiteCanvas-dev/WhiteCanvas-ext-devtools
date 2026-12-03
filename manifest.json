@@ -1,7 +1,7 @@
 {
   "id": "devtools",
   "name": "WhiteCanvas DevTools",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "minAppVersion": "0.1.0",
   "description": "Extension・スキンを作る人向けの開発ツール。DB ブラウザ・Hook ログ・コンソール・Dev Installer などを別ウィンドウで開く。",
   "descriptionKey": "devtools.manifest.description",
