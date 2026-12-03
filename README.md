@@ -10,9 +10,12 @@ Developer tools for people who make extensions and skins. Opens a separate windo
 - **Writes and snapshots**: with "Allow writes" on, you can also run SQL that changes the database (each run is one transaction). Before the first write, it asks whether to take a snapshot of the database. Up to 3 snapshots are kept, and you can go back to one on the next start
 - **Hook Log**: shows hooks as they fire, with their payloads and, for each extension that handled them, the time taken and the result (including exceptions and timeouts). Open a hook to see the API calls, `console.log()` output, and nested hooks that happened inside it as a tree. Filter by text (payloads included), extension, kind, or problems only
 - **API Log**: shows the `app.*` calls extensions make (including calls from native extensions), with arguments, results, time, and errors
-- **Console**: shows `console.log()` output from extensions. Filter by extension, level, or text
+- **Output**: shows `console.log()` output from extensions and the log of WhiteCanvas itself (warnings, errors, and errors in its windows). Lines written to the log file (`whitecanvas.log`) show here too, except the start and exit records and panics. Filter by extension, level, or text
 - **Denied Calls**: shows API calls refused for missing permissions, hooks not declared in the manifest's `hooks`, API calls a skin is not allowed to make, and similar
-- **Extensions**: lists installed extensions with their versions and install paths
+- **Fire Hook**: pick a registered hook, enter a JSON payload, send it to every subscribed extension or to one, and see each result, exception, and time. Choose how to send it: all at once, one by one stopping on false (interceptor), or one by one passing each result on (pipeline). You are told when the hook reaches an extension that does not declare it in the manifest's `hooks`
+- **Extensions**: lists installed extensions with their versions. Click a row to see, on the right, its install path, its settings (stored values and values with defaults), and its `app.storage`, and to edit or delete them. "Reset to just installed" deletes its settings, storage, metadata, and cache in one go
+- **Media details**: shows what the main window has selected: the `media` row, tags, extension info (the same as the skin `api.media.getExtInfo`), metadata per extension, and the thumbnail and cache files. It follows the selection as it changes
+- **Language and color theme**: switch between Japanese and English and change the color theme from the top right of the window (saved the same way as in Settings)
 - **Media**: lists the media in the library with their thumbnail state
 - **System**: shows the app version, OS, library path, and thumbnail cache usage
 - **Dev Installer**: installs an extension or skin directly from its source folder, then reloads it
@@ -32,6 +35,9 @@ Developer tools for people who make extensions and skins. Opens a separate windo
 - The DB Browser normally runs SQL on a read-only connection, so statements that write are refused. "Allow writes" turns off when you close this window or restart the app.
 - After writing, the app window does not update by itself. Press "Reload the app window".
 - Snapshots copy only the database file (`db.wclibrary`); thumbnails and settings are not included. By default they are kept in `snapshots` inside the profile.
+- Fire Hook and editing settings or storage reach the real installed extensions. Extension permissions are not checked. You are asked once after opening the window, and every time before deleting anything. Hooks fired from DevTools are marked "from DevTools" in the Hook Log.
+- Saving or deleting a setting sends `settings-changed` to that extension, just like saving in Settings. Changing `app.storage` does not notify the extension; it sees the new value the next time it reads.
+- "Reset to just installed" keeps the files in `ext-data` (such as models a native extension downloaded) and core records such as tags and ratings. An enabled extension has its JS restarted and receives `app-started` again.
 - Disabling this extension turns off the DevTools features (logs, DB Browser, Dev Installer, and so on).
 - Dev Installer does not show the confirmation dialog with permissions that other ways of installing show. Use it only for source folders you trust, such as your own.
 - Editing the source folder does not change the installed copy. Reinstall it with Dev Installer to see your changes.
