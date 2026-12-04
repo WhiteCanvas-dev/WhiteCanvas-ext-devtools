@@ -1,4 +1,4 @@
 {
-  "devtools.manifest.description": "Extension・スキンを作る人向けの開発ツール。DB ブラウザ・Hook ログ・コンソール・Dev Installer などを別ウィンドウで開く。",
+  "devtools.manifest.description": "Extension・スキンを作る人向けの開発ツール。ログ・DB・Hook を別のウィンドウで見て、作ったものをその場で入れ直せます。",
   "devtools.tooltip": "開発ツール"
 }
