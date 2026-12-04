@@ -4,6 +4,8 @@
 
 Developer tools for people who make extensions and skins. Opens a separate window where you can look inside WhiteCanvas while your extension runs, and reinstall it from its source folder with one click.
 
+![The DevTools window showing the Hook Log](docs/screenshot.webp)
+
 ## What it does
 
 - **DB Browser**: lists the tables of the library database and runs SQL. Read-only by default. Results are split into pages of 50 rows on the database side, so even tables with hundreds of thousands of rows stay responsive. Shows the query plan (`EXPLAIN QUERY PLAN`) as a tree. Comes with presets for common checks (failed thumbnails, missing files, metadata per extension, and more), and you can save your own SQL
@@ -40,6 +42,7 @@ Developer tools for people who make extensions and skins. Opens a separate windo
 - Saving or deleting a setting sends `settings-changed` to that extension, just like saving in Settings. Changing `app.storage` does not notify the extension; it sees the new value the next time it reads.
 - "Reset to just installed" keeps the files in `ext-data` (such as models a native extension downloaded) and core records such as tags and ratings. An enabled extension has its JS restarted and receives `app-started` again.
 - Disabling this extension turns off the DevTools features (logs, DB Browser, Dev Installer, and so on).
+- An AI agent can read the same logs, query the database, and reinstall your extension through the developer MCP of WhiteCanvas (Settings → MCP Server → Build extensions (developers)). That is a feature of WhiteCanvas itself for development profiles, and it works without this extension.
 - Dev Installer does not show the confirmation dialog with permissions that other ways of installing show. Use it only for source folders you trust, such as your own.
 - Editing the source folder does not change the installed copy. Reinstall it with Dev Installer to see your changes.
 - Hot reload works only while the DevTools window is open (this window does the reinstalling).
